@@ -21,7 +21,8 @@ button,label.pill{font:inherit;color:inherit}
 .demo-banner a{color:var(--ink);font-weight:600}
 
 /* Today */
-.today{padding:0 16px}
+.today{padding:0 16px;overflow-y:auto}
+@media(max-height:700px){.head{padding:20px 8px 12px}.word{margin-bottom:8px}.day{font-size:38px}.chips{padding-bottom:12px}}
 .head{padding:36px 8px 18px}
 .word{font:italic 17px var(--serif);margin-bottom:14px}
 .day{margin:0;font:500 46px/1 var(--serif);letter-spacing:-.01em}
