@@ -173,12 +173,20 @@ setInterval(renderToday, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 /* ---------- Install (Chrome on Android and desktop fire beforeinstallprompt when the app can be installed) ---------- */
-let installEvent = null;
+// Without that event (in-app browsers, a prompt Chrome is holding back, or iOS), show how to install by hand instead.
+let installEvent = null, showHowTo = false;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const HOW_TO = /iPhone|iPad/.test(ua) ? 'To install: tap Share, then Add to Home Screen.'
+  : /Android/.test(ua) ? 'To install: open this page in Chrome, tap ⋮, then Add to home screen.' : '';
 function renderInstall() {
-  const can = !!installEvent;
-  $('installBar').hidden = !can || pref.get('mt-install-dismissed', '') === '1';
+  const can = !!installEvent, dismissed = pref.get('mt-install-dismissed', '') === '1';
+  $('installBar').hidden = standalone || dismissed || !(can || (showHowTo && HOW_TO));
+  $('installText').textContent = can ? 'Add Mood Tap to your home screen.' : HOW_TO;
+  $('installBar').querySelector('.install-btn').hidden = !can;
   $('installPill').hidden = !can;
 }
+if (!standalone && !demo) setTimeout(() => { showHowTo = true; renderInstall(); }, 2500);
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; renderInstall(); });
 window.addEventListener('appinstalled', () => { installEvent = null; renderInstall(); });
 document.addEventListener('click', async (e) => {
