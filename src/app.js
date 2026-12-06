@@ -172,5 +172,24 @@ document.addEventListener('keydown', (e) => {
 setInterval(renderToday, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
+/* ---------- Install (Chrome on Android and desktop fire beforeinstallprompt when the app can be installed) ---------- */
+let installEvent = null;
+function renderInstall() {
+  const can = !!installEvent;
+  $('installBar').hidden = !can || pref.get('mt-install-dismissed', '') === '1';
+  $('installPill').hidden = !can;
+}
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; renderInstall(); });
+window.addEventListener('appinstalled', () => { installEvent = null; renderInstall(); });
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('#installDismiss')) { pref.set('mt-install-dismissed', '1'); renderInstall(); return; }
+  if (!e.target.closest('[data-install]') || !installEvent) return;
+  const ev = installEvent;
+  await ev.prompt();
+  const { outcome } = await ev.userChoice;
+  if (outcome === 'accepted') installEvent = null;
+  renderInstall();
+});
+
 if ('serviceWorker' in navigator && !demo) navigator.serviceWorker.register('sw.js').catch(() => {});
 load().catch(() => { $('todayBody').innerHTML = '<p class="hint">This browser blocked storage, so check-ins can\'t be saved here.</p>'; });

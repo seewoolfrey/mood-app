@@ -18,6 +18,11 @@
 <body>
 <div class="app" id="app">
   <div class="demo-banner" id="demoBanner" hidden>Sample data. Nothing you tap here is saved. <a href="./">Use your own</a></div>
+  <div class="install-bar" id="installBar" hidden>
+    <span>Add Mood Tap to your home screen.</span>
+    <button class="install-btn" data-install>Install</button>
+    <button class="x small" id="installDismiss" aria-label="Not now"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
 
   <section class="screen today" id="todayScreen" hidden>
     <header class="head">
@@ -46,6 +51,7 @@
         <button class="pill" id="exportJson">Export (JSON)</button>
         <button class="pill" id="exportCsv">Export (CSV)</button>
         <label class="pill">Import<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+        <button class="pill" data-install id="installPill" hidden>Install app</button>
       </div>
       <p class="note" id="dataNote" role="status"></p>
     </div>
