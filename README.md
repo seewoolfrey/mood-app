@@ -2,8 +2,8 @@
 
 A one-tap mood log. Twice a day you tap **Up**, **Fine** or **Down**. After a week, Trends turns those taps into a few plain sentences: how long your swings take, how long the ups and downs last, which weekdays run high or low, and a colour block for every week.
 
-- **Live app:** _add the Cloudflare Pages URL here_
-- **Try it with a year of sample data:** _live URL_ + `?demo` (nothing is saved)
+- **Live app:** https://mood-tap.pages.dev
+- **Try it with a year of sample data:** https://mood-tap.pages.dev/?demo (nothing is saved)
 - **Install on Android:** open the live app in Chrome, then menu → *Install app*. It opens full screen, works offline and keeps its data on the phone.
 
 ## Who made it and how
