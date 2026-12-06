@@ -1,0 +1,12 @@
+{
+  "name": "mood-tap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A one-tap mood log. Up, fine or down, twice a day.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "npx --yes serve@14.2.4 -l 4173 ."
+  },
+  "engines": { "node": ">=20" }
+}
