@@ -16,4 +16,4 @@ jobs:
       - name: Unit tests (Trends calculations, import validation)
         run: npm test
       - name: Manifest is valid JSON
-        run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+        run: node -e "JSON.parse(require('fs').readFileSync('app/manifest.webmanifest','utf8'))"

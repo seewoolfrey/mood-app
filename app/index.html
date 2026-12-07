@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mood Tap</title>
+<meta name="description" content="A one-tap mood log. Up, fine or down, twice a day.">
+<meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181613" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="demo-banner" id="demoBanner" hidden>Sample data. Nothing you tap here is saved. <a href="./">Use your own</a></div>
+  <div class="install-bar" id="installBar" hidden>
+    <span id="installText">Add Mood Tap to your home screen.</span>
+    <button class="install-btn" data-install>Install</button>
+    <button class="x small" id="installDismiss" aria-label="Not now"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+
+  <section class="screen today" id="todayScreen" hidden>
+    <header class="head">
+      <div class="word">Mood Tap</div>
+      <h1 class="day" id="dayName"></h1>
+      <div class="date" id="dateLabel"></div>
+    </header>
+    <div class="chips" id="chips"></div>
+    <div class="body" id="todayBody"></div>
+  </section>
+
+  <section class="screen trends" id="trendsScreen" hidden>
+    <header class="thead">
+      <h1>Trends</h1>
+      <div class="picker">
+        <button class="rbtn" id="rangeBtn" aria-haspopup="menu" aria-expanded="false"><span id="rangeLabel"></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu" id="rangeMenu" role="menu" hidden></div>
+      </div>
+    </header>
+    <div id="trendsBody" class="tbody"></div>
+    <div class="card data">
+      <div class="label">Your data</div>
+      <p>Check-ins are stored only on this device. Export a copy now and then so you don't lose them.</p>
+      <div class="row">
+        <button class="pill" id="exportJson">Export (JSON)</button>
+        <button class="pill" id="exportCsv">Export (CSV)</button>
+        <label class="pill">Import<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+        <button class="pill" data-install id="installPill" hidden>Install app</button>
+      </div>
+      <p class="note" id="dataNote" role="status"></p>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" id="sheet"></div></div>
+
+  <nav class="tabs" aria-label="Tabs">
+    <button data-tab="today"><span>Today</span><i></i></button>
+    <button data-tab="trends"><span>Trends</span><i></i></button>
+  </nav>
+</div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
