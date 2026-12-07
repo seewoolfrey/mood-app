@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {
   dayScore, dayClass, runLengths, swingLength, averageWeek, betterSlot, weeks, daysInRange,
   computeTrends, sampleCheckins, dateKey, addDays, slotAt, MIN_DAYS_FOR_SWING,
-} from '../src/trends.js';
-import { parseImport } from '../src/store.js';
+} from '../app/src/trends.js';
+import { parseImport } from '../app/src/store.js';
 
 const SAT = new Date(2026, 11, 5); // Saturday 5 December 2026
 

@@ -2,8 +2,9 @@
 
 A one-tap mood log. Twice a day you tap **Up**, **Fine** or **Down**. After a week, Trends turns those taps into a few plain sentences: how long your swings take, how long the ups and downs last, which weekdays run high or low, and a colour block for every week.
 
-- **Live app:** https://mood-tap.pages.dev
-- **Try it with a year of sample data:** https://mood-tap.pages.dev/?demo (nothing is saved)
+- **Landing page:** https://mood-tap.pages.dev
+- **Live app:** https://mood-tap.pages.dev/app/
+- **Try it with a year of sample data:** https://mood-tap.pages.dev/app/?demo (nothing is saved)
 - **Install on Android:** open the live app in Chrome, then menu → *Install app*. It opens full screen, works offline and keeps its data on the phone.
 
 ## Who made it and how
@@ -19,16 +20,18 @@ npm test     # unit tests
 npm start    # serves the app at http://localhost:4173
 ```
 
-Open http://localhost:4173/?demo to see the app with a year of sample data.
+Open http://localhost:4173/app/?demo to see the app with a year of sample data.
 
 ## How it's built
 
 | Part | File | What it does |
 |---|---|---|
-| Screens | `index.html`, `src/app.js` | Today (check-in) and Trends tabs, the range picker and the week detail sheet |
-| Trends maths | `src/trends.js` | Pure functions: day score, day class, swing length, run lengths, average week, better part of day, weeks |
-| Storage | `src/store.js` | IndexedDB on the device; an in-memory store for `?demo`; import validation |
-| Offline + install | `sw.js`, `manifest.webmanifest`, `icons/` | Caches the app so it opens without a connection; makes it installable |
+| Landing page | `index.html`, `assets/` | What the app is, how to install it, and what happens to your data |
+| Screens | `app/index.html`, `app/src/app.js` | Today (check-in) and Trends tabs, the range picker and the week detail sheet |
+| Trends maths | `app/src/trends.js` | Pure functions: day score, day class, swing length, run lengths, average week, better part of day, weeks |
+| Storage | `app/src/store.js` | IndexedDB on the device; an in-memory store for `?demo`; import validation |
+| Offline + install | `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Caches the app so it opens without a connection; makes it installable |
+| Retired worker | `sw.js` | Clears the old root-level cache for browsers that installed the app before it moved to `/app/` |
 | Tests | `tests/trends.test.js` | 14 tests covering the handoff's rules, edge cases and import |
 | CI | `.github/workflows/ci.yml` | Runs the tests on every pull request and push to `main` |
 | Agent notes | `CLAUDE.md` | Rules for Claude Code when working in this repo |
