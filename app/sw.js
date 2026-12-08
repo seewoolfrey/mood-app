@@ -1,5 +1,5 @@
 // Offline support: the app shell is cached on install; fonts are cached the first time they load.
-const CACHE = 'mood-tap-app-v5';
+const CACHE = 'mood-tap-app-v6';
 const SHELL = ['./', 'index.html', 'styles.css', 'src/app.js', 'src/trends.js', 'src/store.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

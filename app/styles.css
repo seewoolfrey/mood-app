@@ -13,7 +13,8 @@ button,label.pill{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.app{position:relative;max-width:480px;height:100dvh;margin:0 auto;background:var(--ground);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
+/* Pinned to the visible viewport instead of 100dvh, which installed Android apps can measure taller than the screen. */
+.app{position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--ground);display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top)}
 @media(min-width:520px){.app{box-shadow:0 0 0 1px var(--hair)}}
 .screen{flex:1;min-height:0;display:flex;flex-direction:column}
 .screen[hidden]{display:none}
@@ -105,7 +106,7 @@ button,label.pill{font:inherit;color:inherit}
 .verdict{font:19px/1.35 var(--serif)}
 
 /* Tabs */
-.tabs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);background:var(--bar);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.tabs{flex:none;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);background:var(--bar);padding-bottom:max(14px,env(safe-area-inset-bottom))}
 .tabs button{border:0;background:transparent;padding:12px 0 6px;font-size:14px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px}
 .tabs i{width:5px;height:5px;border-radius:50%;background:transparent}
 .tabs [aria-current=page] i{background:var(--ink)}
