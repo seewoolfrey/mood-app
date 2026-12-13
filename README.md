@@ -1,4 +1,6 @@
-# Mood Tap
+# Traffic Light Mood
+
+*Formerly called Mood Tap. The web address still uses the old name for now.*
 
 A one-tap mood log. Twice a day you tap **Up**, **Fine** or **Down**. After a week, Trends turns those taps into a few plain sentences: how long your swings take, how long the ups and downs last, which weekdays run high or low, and a colour block for every week.
 

@@ -93,6 +93,6 @@ test('sample data has a detectable swing', () => {
 test('import accepts an export and rejects junk', () => {
   const good = JSON.stringify({ app: 'mood-tap', version: 1, checkins: [{ date: '2026-12-01', slot: 'morning', mood: 'up', at: null }, { date: 'bad', slot: 'x', mood: 'y' }] });
   assert.equal(parseImport(good).length, 1);
-  assert.throws(() => parseImport('not json'), /isn't a Mood Tap export/);
+  assert.throws(() => parseImport('not json'), /isn't a Traffic Light Mood export/);
   assert.throws(() => parseImport(JSON.stringify({ checkins: [{ date: 'x' }] })), /could be read/);
 });
