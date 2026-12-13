@@ -1,5 +1,5 @@
 {
-  "name": "mood-tap",
+  "name": "traffic-light-mood",
   "version": "1.0.0",
   "private": true,
   "description": "A one-tap mood log. Up, fine or down, twice a day.",

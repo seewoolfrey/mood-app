@@ -1,6 +1,6 @@
 {
-  "name": "Mood Tap",
-  "short_name": "Mood Tap",
+  "name": "Traffic Light Mood",
+  "short_name": "Traffic Light",
   "description": "A one-tap mood log. Up, fine or down, twice a day.",
   "start_url": "./",
   "scope": "./",

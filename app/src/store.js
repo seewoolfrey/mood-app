@@ -47,9 +47,9 @@ const MOODS = new Set(['up', 'fine', 'down']), SLOT_SET = new Set(['morning', 'e
 /** Validate an imported file's contents. Returns clean records or throws with a readable message. */
 export function parseImport(text) {
   let data;
-  try { data = JSON.parse(text); } catch { throw new Error("That file isn't a Mood Tap export."); }
+  try { data = JSON.parse(text); } catch { throw new Error("That file isn't a Traffic Light Mood export."); }
   const list = Array.isArray(data) ? data : data && data.checkins;
-  if (!Array.isArray(list)) throw new Error("That file isn't a Mood Tap export.");
+  if (!Array.isArray(list)) throw new Error("That file isn't a Traffic Light Mood export.");
   const out = list.filter((r) => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && SLOT_SET.has(r.slot) && MOODS.has(r.mood));
   if (!out.length && list.length) throw new Error('No check-ins in that file could be read.');
   return out.map(({ date, slot, mood, at }) => ({ date, slot, mood, at: typeof at === 'string' ? at : null }));

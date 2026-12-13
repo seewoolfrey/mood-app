@@ -125,8 +125,8 @@ function download(name, type, text) {
 function exportData(kind) {
   const rows = [...state.checkins].sort((a, b) => (a.date + a.slot).localeCompare(b.date + b.slot)).map(({ date, slot, mood, at }) => ({ date, slot, mood, at: at || null }));
   const stamp = dateKey(new Date());
-  if (kind === 'json') download(`mood-tap-${stamp}.json`, 'application/json', JSON.stringify({ app: 'mood-tap', version: 1, checkins: rows }, null, 1));
-  else download(`mood-tap-${stamp}.csv`, 'text/csv', 'date,slot,mood,logged_at\n' + rows.map((r) => [r.date, r.slot, r.mood, r.at || ''].join(',')).join('\n'));
+  if (kind === 'json') download(`traffic-light-mood-${stamp}.json`, 'application/json', JSON.stringify({ app: 'mood-tap', version: 1, checkins: rows }, null, 1));
+  else download(`traffic-light-mood-${stamp}.csv`, 'text/csv', 'date,slot,mood,logged_at\n' + rows.map((r) => [r.date, r.slot, r.mood, r.at || ''].join(',')).join('\n'));
   $('dataNote').textContent = `Exported ${rows.length} check-ins.`;
 }
 async function importData(file) {
@@ -182,7 +182,7 @@ const HOW_TO = /iPhone|iPad/.test(ua) ? 'To install: tap Share, then Add to Home
 function renderInstall() {
   const can = !!installEvent, dismissed = pref.get('mt-install-dismissed', '') === '1';
   $('installBar').hidden = standalone || dismissed || !(can || (showHowTo && HOW_TO));
-  $('installText').textContent = can ? 'Add Mood Tap to your home screen.' : HOW_TO;
+  $('installText').textContent = can ? 'Add Traffic Light Mood to your home screen.' : HOW_TO;
   $('installBar').querySelector('.install-btn').hidden = !can;
   $('installPill').hidden = !can;
 }

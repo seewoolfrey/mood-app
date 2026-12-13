@@ -1,4 +1,4 @@
-// Pure functions for Mood Tap's Trends screen. No DOM, no storage: everything
+// Pure functions for Traffic Light Mood's Trends screen. No DOM, no storage: everything
 // here is a function of the check-in list, "today" and the selected range,
 // so it can be unit-tested (see tests/trends.test.js).
 
